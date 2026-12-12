@@ -1,5 +1,5 @@
-/* Movement on the page: titles and blocks that appear once when they are
-   scrolled to, the number on the sticker that counts up, and the header.
+/* Movement on the page: the name and blocks that appear once when they are
+   scrolled to, the photo, and the header.
    Phones and tablets (up to 1024px) and desktops get separate behaviour. */
 
 (function () {
@@ -14,26 +14,9 @@
     return window.innerWidth > 1024;
   }
 
-  function countUp(node) {
-    var parts = node.textContent.trim().match(/^(\d+)(.*)$/);
-    if (!parts) return;
-    var target = Number(parts[1]);
-    var rest = parts[2];
-    var began = null;
-
-    function frame(now) {
-      if (began === null) began = now;
-      var done = Math.min((now - began) / 1200, 1);
-      node.textContent = Math.round(target * (1 - Math.pow(1 - done, 3))) + rest;
-      if (done < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
   function show(node) {
     if (node.classList.contains("is-in")) return;
     node.classList.add("is-in");
-    if (!still && node.hasAttribute("data-count")) countUp(node);
   }
 
   // Each block is shown once and then left alone, so it stays when the
@@ -49,7 +32,7 @@
     }, { rootMargin: "0px 0px -12% 0px" });
   }
 
-  var moving = document.querySelectorAll(".reveal, .stagger, .lines, [data-count]");
+  var moving = document.querySelectorAll(".reveal, .stagger, .lines");
   moving.forEach(function (node) {
     if (watcher) watcher.observe(node);
     else show(node);
