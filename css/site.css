@@ -25,7 +25,7 @@
 }
 
 html {
-  scroll-padding-top: 84px;
+  scroll-padding-top: 104px;
 }
 
 body {
@@ -433,33 +433,36 @@ a {
   break-inside: avoid;
 }
 
-/* competition starts: small photos shown whole, text beside them */
+/* competition starts: a carousel, one format for every photo; the caption
+   shows up under a photo once that photo is in place */
 
 .starts {
-  list-style: none;
-  padding: 0;
-  margin: 0;
+  --shot: min(540px, 85svh, calc((100vw - 88px) * 1.25));
 }
 
-.starts li {
-  display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
+.stage {
+  display: flex;
+  justify-content: center;
+  background: var(--side);
 }
 
-.starts li:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-.starts img {
-  justify-self: center;
+.stage img {
   width: auto;
-  max-width: 150px;
-  max-height: 124px;
-  transition: transform 0.5s var(--ease-out);
+  height: var(--shot);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.starts figcaption {
+  min-height: 96px;
+  padding-top: 38px;
+  text-align: center;
+  opacity: 0;
+}
+
+.starts .active figcaption {
+  opacity: 1;
+  transition: opacity 0.35s ease;
 }
 
 .starts h3 {
@@ -468,8 +471,38 @@ a {
 }
 
 .starts p {
-  margin: 0;
+  margin: 0 auto;
   color: var(--muted);
+}
+
+.starts .carousel-control-prev,
+.starts .carousel-control-next {
+  bottom: auto;
+  height: var(--shot);
+  opacity: 1;
+}
+
+.starts .carousel-control-prev-icon,
+.starts .carousel-control-next-icon {
+  width: 26px;
+  height: 26px;
+  filter: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none'%3e%3cpath stroke='%231f3864' stroke-width='2.4' d='M9 3l10 10L9 23'/%3e%3c/svg%3e");
+  transition: transform 0.2s ease;
+}
+
+.starts .carousel-control-prev-icon {
+  scale: -1 1;
+}
+
+.starts .carousel-indicators {
+  top: calc(var(--shot) + 8px);
+  bottom: auto;
+  margin: 0;
+}
+
+.starts .carousel-indicators [data-bs-target] {
+  background-color: var(--navy);
 }
 
 .note {
@@ -523,8 +556,9 @@ a {
     transform: scale(1.03);
   }
 
-  .starts li:hover img {
-    transform: scale(1.05);
+  .carousel-control-prev:hover span,
+  .carousel-control-next:hover span {
+    transform: translateX(4px);
   }
 
   .textlink:hover,
@@ -585,7 +619,7 @@ a {
   }
 
   html {
-    scroll-padding-top: 16px;
+    scroll-padding-top: 74px;
   }
 
   body {
@@ -630,14 +664,19 @@ a {
     padding: 28px var(--gutter) 36px;
   }
 
-  .starts li {
-    grid-template-columns: 96px minmax(0, 1fr);
-    gap: 16px;
+  /* the grey strip runs edge to edge, like the side column below */
+  .starts {
+    margin-inline: calc(var(--gutter) * -1);
   }
 
-  .starts img {
-    max-width: 96px;
-    max-height: 104px;
+  .starts figcaption {
+    min-height: 118px;
+    padding-inline: var(--gutter);
+  }
+
+  .starts .carousel-control-prev,
+  .starts .carousel-control-next {
+    width: 44px;
   }
 }
 
@@ -672,7 +711,9 @@ a {
 
   .top,
   .frame,
-  .starts img {
+  .starts .active figcaption,
+  .starts .carousel-control-prev-icon,
+  .starts .carousel-control-next-icon {
     transition: none;
   }
 

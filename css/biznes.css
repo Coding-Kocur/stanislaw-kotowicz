@@ -1,0 +1,269 @@
+/* Business CV only. Loaded after site.css, which gives the look and the motion. */
+
+/* language switch in the header */
+
+.lang {
+  margin-left: auto;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+button.textlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* four facts under the name */
+
+.facts {
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 28px 40px;
+  margin-block: 0;
+  padding-block: 34px;
+}
+
+.facts dt {
+  color: var(--navy);
+  font-size: 20px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+
+.entry {
+  margin-bottom: 26px;
+}
+
+.entry:last-child,
+.entry > :last-child {
+  margin-bottom: 0;
+}
+
+/* closing section, on the same columns as the CV above it */
+
+.more {
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.more h2 {
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.more p {
+  max-width: 44em;
+}
+
+.more p:last-child {
+  margin-bottom: 0;
+}
+
+.more a {
+  color: inherit;
+}
+
+/* desktop only */
+
+@media (min-width: 1025px) {
+  .lang {
+    margin-left: 22px;
+  }
+
+  .more .container {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 56px;
+    padding-block: 60px;
+  }
+}
+
+/* tablet and phone only */
+
+@media (max-width: 1024px) {
+  .facts dl {
+    gap: 20px 32px;
+    padding-block: 26px;
+  }
+
+  .more .container {
+    padding-block: 40px 44px;
+  }
+
+  .more h2 {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+}
+
+/* PDF from the print dialog: A4, the same two columns, no buttons */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 13mm 14mm;
+  }
+
+  body {
+    font-size: 9.6pt;
+    line-height: 1.38;
+  }
+
+  .top,
+  .skip,
+  .actions,
+  .facts {
+    display: none !important;
+  }
+
+  .js .reveal,
+  .js .stagger > *,
+  .js .after-lines,
+  .js .line > span,
+  .js .block.reveal h2::after {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .hero .container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 0 5mm;
+  }
+
+  .hero .photo {
+    order: 1;
+    width: 25mm;
+    margin: 0;
+  }
+
+  .hero .frame {
+    translate: none !important;
+  }
+
+  .hero .frame img {
+    animation: none;
+  }
+
+  .hero h1 {
+    font-size: 25pt;
+  }
+
+  .hero .line {
+    display: inline;
+  }
+
+  .hero .role {
+    font-size: 11.5pt;
+    margin: 1mm 0 0;
+  }
+
+  .cv,
+  .more .container {
+    display: grid;
+    grid-template-columns: 58mm minmax(0, 1fr);
+    gap: 8mm;
+    padding-block: 6mm 0;
+  }
+
+  .side {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding: 4mm;
+    font-size: 8.7pt;
+    print-color-adjust: exact;
+  }
+
+  .side section {
+    margin-bottom: 3.2mm;
+  }
+
+  .side h2 {
+    font-size: 8.6pt;
+    margin-bottom: 1mm;
+  }
+
+  .side li {
+    margin-bottom: 0.4mm;
+  }
+
+  .main {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .block {
+    margin-bottom: 5mm;
+  }
+
+  .block h2 {
+    font-size: 10pt;
+    padding-bottom: 1mm;
+    margin-bottom: 2mm;
+    break-after: avoid;
+    print-color-adjust: exact;
+  }
+
+  .block h3 {
+    font-size: 10.4pt;
+    margin-bottom: 0.4mm;
+  }
+
+  .entry {
+    margin-bottom: 3mm;
+    break-inside: avoid;
+  }
+
+  .main p,
+  .scope {
+    margin-bottom: 1.2mm;
+  }
+
+  .scope li {
+    margin-bottom: 0.4mm;
+  }
+
+  .more {
+    background: none;
+    color: inherit;
+    break-inside: avoid;
+  }
+
+  .more h2 {
+    color: var(--navy);
+    font-size: 13pt;
+    margin: 0;
+  }
+
+  .more a {
+    color: var(--navy);
+  }
+}
