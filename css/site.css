@@ -460,6 +460,11 @@ a {
   opacity: 0;
 }
 
+.starts time {
+  display: block;
+  color: var(--navy);
+}
+
 .starts .active figcaption {
   opacity: 1;
   transition: opacity 0.35s ease;
@@ -670,7 +675,7 @@ a {
   }
 
   .starts figcaption {
-    min-height: 118px;
+    min-height: 138px;
     padding-inline: var(--gutter);
   }
 
